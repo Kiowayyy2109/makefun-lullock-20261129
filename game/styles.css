@@ -1,0 +1,122 @@
+/* Lullock's page: a full-window canvas with quiet text over it. The palette
+   stays low-contrast and warm on purpose — nothing here should wake anyone up. */
+/* The overlays below set their own display, which would beat the browser's
+   built-in rule for [hidden]: this line keeps a hidden screen hidden. */
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1024;
+}
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#game:active { cursor: grabbing; }
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  color: #e9e6da;
+  font-family: Georgia, "Times New Roman", serif;
+  text-shadow: 0 1px 12px rgba(7, 10, 24, 0.9);
+}
+.overlay h1 {
+  margin: 0;
+  font-size: 64px;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+}
+.overlay .tagline {
+  margin: 10px 0 0;
+  font-size: 19px;
+  font-style: italic;
+  color: #c9c2a8;
+}
+.overlay .how {
+  margin: 34px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #b9bdd2;
+}
+.overlay .begin {
+  margin: 38px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: #9aa1bd;
+}
+.overlay-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 34px;
+  margin: 0;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
+  color: #9aa1bd;
+  text-shadow: 0 1px 10px rgba(7, 10, 24, 0.9);
+  pointer-events: none;
+}
+.overlay-breath {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  letter-spacing: 0.1em;
+  color: #cdd6f4;
+  text-shadow: 0 1px 16px rgba(7, 10, 24, 0.9);
+  pointer-events: none;
+}
+#again {
+  pointer-events: auto;
+  background: none;
+  border: 1px solid #6d7799;
+  border-radius: 999px;
+  padding: 10px 26px;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: #e9e6da;
+  cursor: pointer;
+}
+#again:hover { border-color: #e9e6da; }
+#mute {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  background: rgba(12, 16, 36, 0.55);
+  border: 1px solid #3d4666;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #9aa1bd;
+  cursor: pointer;
+}
+#mute:hover { color: #e9e6da; }
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
